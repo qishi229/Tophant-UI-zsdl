@@ -1,0 +1,578 @@
+/* ============================================================
+   知识大陆 · 种草电报 一级页面 home.css  (亮色 + Figma 1:1)
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%; overflow: hidden;
+  font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: #C8CAD6;
+}
+
+/* ---- 舞台 & 画布 ---- */
+.stage {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.canvas {
+  width: 750px; height: 1624px;
+  flex-shrink: 0;
+  position: relative; top: auto; left: auto;
+  transform: scale(0.5);
+  transform-origin: center center;
+  background: #F5F6FA;
+  overflow: hidden; display: flex; flex-direction: column;
+  border-radius: 60px;
+  box-shadow: 0 48px 120px -32px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.08);
+}
+.canvas::before { display: none; }
+
+.h-canvas-badge {
+  position: fixed; top: 14px; left: 14px; z-index: 99;
+  font-size: 11px; font-weight: 600; letter-spacing: .4px;
+  color: #888; background: #fff;
+  border: 1px solid rgba(0,0,0,.1);
+  padding: 5px 11px; border-radius: 8px;
+}
+
+/* ============================================================
+   状态栏 — Figma 481:11346 1:1
+   容器 750×88，时间 left:42 top:24，图标组 right:28 top:32 gap:8
+   ============================================================ */
+.h-statusbar {
+  flex-shrink: 0;
+  position: relative; z-index: 2;
+  width: 750px; height: 88px;
+}
+.h-sb-time {
+  position: absolute;
+  left: 42px; top: 24px;
+  width: 108px; height: 42px;
+  display: flex; align-items: center; justify-content: center;
+}
+.h-sb-icons {
+  position: absolute;
+  right: 28px; top: 32px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* 信号/WiFi/电池图标容器 */
+.h-sb-signal  { position: relative; width: 40px; height: 28px; flex-shrink: 0; }
+.h-sb-wifi    { position: relative; width: 32px; height: 28px; flex-shrink: 0; }
+.h-sb-battery { position: relative; width: 50px; height: 28px; flex-shrink: 0; }
+
+/* 使用 inset 简写定位每个 path 切图 */
+.h-sb-path {
+  position: absolute;
+  display: block;
+  inset: 0; /* 由 style 内联覆盖 */
+  width: auto; height: auto;
+}
+
+/* ============================================================
+   AppBar
+   ============================================================ */
+.h-appbar {
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 32px 20px 32px;
+  background: transparent;
+  position: relative; z-index: 2;
+}
+.h-title-img {
+  display: flex; align-items: center; gap: 8px;
+}
+.h-title-icon {
+  width: 42px; height: 42px; flex-shrink: 0;
+  position: relative;
+}
+.h-dianbao-icon {
+  display: flex; align-items: center; justify-content: center;
+}
+.h-title-wordmark {
+  height: 32px; width: 68px; display: block;
+}
+.h-appbar-actions { display: flex; gap: 24px; align-items: center; }
+/* 搜索按钮：#f5f6fa 背景 */
+.h-icon-btn {
+  width: 50px; height: 50px; border-radius: 25px;
+  display: flex; align-items: center; justify-content: center;
+  border: none; cursor: pointer; padding: 10px;
+  transition: opacity .15s;
+}
+.h-icon-btn:active { opacity: .7; }
+.h-icon-btn--search { background: #fff; }
+.h-icon-btn--new    { background: #05d2c4; }
+
+/* ============================================================
+   Tab 筛选条
+   ============================================================ */
+/* ---- Tab bar — Figma 481:11302 1:1 ---- */
+.h-tabbar {
+  flex-shrink: 0;
+  position: relative;
+  display: flex; gap: 44px;
+  align-items: flex-start;
+  padding: 16px 32px;
+  background: #fff;
+  z-index: 2;
+  overflow: hidden;
+}
+.h-tab {
+  flex: none;
+  border: none; background: none; padding: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  cursor: pointer;
+}
+/* 文字 */
+.h-tab-text {
+  font-family: "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 30px; font-weight: 400;
+  color: #5a5d60;
+  white-space: nowrap;
+  transition: color .15s, font-weight .15s;
+}
+.h-tab.is-active .h-tab-text {
+  font-weight: 600;
+  color: #131415;
+}
+/* 指示器容器 32×6 */
+.h-tab-indicator {
+  position: relative; width: 32px; height: 6px;
+}
+.h-tab-ind-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+}
+/* 默认：显示灰色（nor），隐藏彩色（sel） */
+.h-tab-ind-sel { opacity: 0; transition: opacity .15s; }
+.h-tab-ind-nor { opacity: 1; transition: opacity .15s; }
+/* 选中：显示彩色，隐藏灰色 */
+.h-tab.is-active .h-tab-ind-sel { opacity: 1; }
+.h-tab.is-active .h-tab-ind-nor { opacity: 0; }
+/* 公众号 tab 图标 + 文字横排 */
+.h-tab-text--icon {
+  display: flex; align-items: center; gap: 4px;
+}
+.h-tab-wechat-icon {
+  width: 32px; height: 32px; display: block; flex-shrink: 0;
+}
+/* 右侧渐隐遮罩 */
+.h-tab-fade {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 60px;
+  pointer-events: none; z-index: 3;
+}
+
+/* ============================================================
+   滚动区
+   ============================================================ */
+.h-scroll {
+  flex: 1; overflow-y: auto; overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  position: relative; z-index: 2;
+  background: #F5F6FA;
+}
+.h-scroll::-webkit-scrollbar { display: none; }
+
+/* ============================================================
+   特色功能入口
+   ============================================================ */
+.h-feature-row {
+  display: flex; gap: 16px;
+  padding: 20px 20px 16px;
+  background: linear-gradient(180deg, transparent 0, #F5F6FA 100%);
+}
+
+/* ---- 左：待讨论话题 + 悬赏电报 — Figma 482:12602 切图组装 ---- */
+.h-feat-discuss {
+  flex: 0 0 250px; width: 250px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+/* 上卡 250×208 */
+.h-discuss-card {
+  position: relative; width: 250px; height: 208px;
+  border-radius: 16px; overflow: hidden; flex-shrink: 0;
+}
+.hdc-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+}
+.hdc-overlay {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: 80px; display: block;
+}
+/* 标题行 left:16 top:20 */
+.hdc-title-row {
+  position: absolute; left: 16px; top: 20px;
+  display: flex; align-items: center; gap: 2px;
+}
+.hdc-chat-icon {
+  position: relative; width: 28px; height: 28px; flex-shrink: 0;
+}
+.hdc-icon-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+}
+.hdc-icon-fg {
+  position: absolute;
+}
+.hdc-title-text {
+  font-family: "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 28px; font-weight: 600; color: #fff;
+  white-space: nowrap; line-height: 1;
+}
+/* 头像行 left:16 top:69 */
+.hdc-avatars-row {
+  position: absolute; left: 16px; top: 69px;
+  display: flex; align-items: center; justify-content: space-between;
+  width: 181px;
+}
+.hdc-avatar-stack { position: relative; width: 39px; height: 23px; }
+.hdc-avatar {
+  position: absolute; top: 0;
+  width: 23px; height: 23px; border-radius: 50%;
+  display: block;
+}
+.hdc-people {
+  font-family: "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 20px; color: #fff; white-space: nowrap;
+}
+/* # 话题行 left:20 top:140 */
+.hdc-hash-row {
+  position: absolute; left: 20px; top: 140px;
+  display: flex; align-items: center; justify-content: space-between;
+  width: 168px;
+}
+.hdc-hash-icon {
+  position: relative; width: 22px; height: 22px; flex-shrink: 0;
+}
+.hdc-hash-text {
+  font-family: "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 20px; font-weight: 500; color: #fff; white-space: nowrap;
+}
+/* 提示文字 left:20 top:170 */
+.hdc-tip {
+  position: absolute; left: 20px; top: 170px;
+  font-family: "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 20px; color: rgba(255,255,255,0.6);
+}
+
+/* 下卡 250×132 */
+.h-bounty-card {
+  position: relative; width: 250px; height: 132px;
+  border-radius: 16px; overflow: hidden; flex-shrink: 0;
+}
+.hbc-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+}
+.hbc-overlay {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: 66px; display: block;
+}
+.hbc-trophy {
+  position: absolute; right: 0; top: 0;
+  width: 90px; height: 90px; display: block;
+  object-fit: contain;
+  transform: translate(8px, -8px);
+}
+.hbc-title {
+  position: absolute; left: 16px; top: 20px;
+  font-family: "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 28px; font-weight: 600; color: #fff; white-space: nowrap;
+}
+.hbc-avatars-row {
+  position: absolute; left: 16px; bottom: 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  width: 189px;
+}
+.hbc-avatar-stack { position: relative; width: 39px; height: 23px; }
+.hbc-count {
+  font-family: "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 20px; color: #fff; white-space: nowrap;
+}
+
+
+/* 右：种草热榜 */
+.h-feat-right { flex: 1; min-width: 0; }
+.h-feat-score {
+  background: linear-gradient(180deg, #ff6868 0%, #ff9c9c 100%);
+  border-radius: 24px; padding: 20px 16px 16px; cursor: pointer;
+  min-height: 352px; display: flex; flex-direction: column;
+  transition: transform .15s;
+}
+.h-feat-score:active { transform: scale(.98); }
+.h-feat-score-header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.h-feat-score-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: rgba(255,255,255,.3); color: #fff;
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.h-feat-score-title { font-size: 26px; font-weight: 700; color: #fff; flex: 1; }
+.h-feat-more {
+  display: flex; align-items: center; gap: 2px;
+  font-size: 18px; color: rgba(255,255,255,.9);
+  background: rgba(255,255,255,.22); padding: 4px 12px; border-radius: 20px;
+  white-space: nowrap;
+}
+/* 第一名英雄区 */
+.h-score-hero { margin-bottom: 12px; }
+.h-score-hero-inner {
+  display: flex; gap: 10px; align-items: center;
+  background: rgba(255,255,255,.18); border-radius: 12px;
+  padding: 10px;
+}
+.h-score-hero-thumb {
+  width: 72px; height: 72px; border-radius: 10px;
+  object-fit: cover; flex-shrink: 0;
+  background: rgba(255,255,255,0.95); box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.h-score-hero-info {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.h-score-hero-rank {
+  font-size: 18px; font-weight: 700; color: #FFD700;
+  line-height: 1;
+}
+.h-score-hero-title {
+  font-size: 22px; font-weight: 600; color: #fff;
+  line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
+.h-score-hero-price {
+  font-size: 20px; font-weight: 700; color: rgba(255,255,255,.9);
+}
+.h-score-items { display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: space-evenly; }
+.h-score-item { display: flex; align-items: center; gap: 8px; }
+.h-score-rank {
+  font-size: 22px; font-weight: 800; width: 22px; text-align: center; flex-shrink: 0;
+}
+.h-score-rank.r1 { color: #FFD700; }
+.h-score-rank.r2 { color: rgba(255,255,255,0.9); }
+.h-score-rank.r3 { color: rgba(255,255,255,0.7); }
+.h-score-thumb { width: 62px; height: 62px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: rgba(255,255,255,0.95); box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+.h-score-info { flex: 1; min-width: 0; }
+.h-score-name { font-size: 22px; color: rgba(255,255,255,.85); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+.h-score-price { font-size: 20px; font-weight: 700; color: rgba(255,255,255,0.9); }
+.h-score-enter {
+  margin-top: 16px; padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  font-size: 20px; color: rgba(255,255,255,.4);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+
+/* ============================================================
+   电报瀑布流  — 1:1 Figma card spec
+   ============================================================ */
+.h-section-title {
+  padding: 20px 24px 12px;
+  font-size: 30px; font-weight: 800; color: #131415;
+  letter-spacing: -.3px;
+}
+
+.h-waterfall {
+  padding: 8px 20px 20px;
+  columns: 2; column-gap: 10px;
+}
+
+/* 电报卡片 — Figma: bg white, border-radius 16px, w 345 */
+.tc-card {
+  break-inside: avoid;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  cursor: pointer;
+  /* no box-shadow per Figma */
+}
+
+/* 图片区  — Figma: h 460, border-radius 20 20 0 0 */
+.tc-cover-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 133.3%; /* 460/345 = 1.333 */
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+}
+.tc-cover-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 20px 20px 0 0;
+  display: block;
+}
+.tc-cover-placeholder {
+  position: absolute; inset: 0;
+  background: #f0f2f5;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; border-radius: 20px 20px 0 0;
+}
+
+/* tag_zc badge — Figma: absolute ml-245 mt-418, 84×30 */
+/* as % of card width 345: left = 245/345 = 71%, top = 418/(460) = 90.9% */
+.tc-tag-badge {
+  position: absolute;
+  right: 0; bottom: 0;
+  width: 84px; height: 30px;
+  overflow: hidden;
+}
+.tc-tag-badge img { width: 100%; height: 100%; display: block; }
+
+/* 卡片内容区 — Figma: pt-12 px-16 pb-16 gap-12 */
+.tc-body {
+  padding: 12px 16px 16px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+/* 标题 — Figma: font-size 28, line-height 40, color #131415 */
+.tc-title {
+  font-size: 28px;
+  line-height: 40px;
+  color: #131415;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+/* 副文本 — 可选，用于撑起瀑布流高度差 */
+.tc-desc {
+  font-size: 22px;
+  line-height: 34px;
+  color: #7A8599;
+  font-weight: 400;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: -4px;
+}
+
+/* footer — Figma: gap-32, items-start */
+.tc-footer {
+  display: flex; align-items: flex-start; gap: 32px;
+}
+
+/* 作者区 — flex-1 gap-8 items-center */
+.tc-author {
+  display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0;
+}
+/* avatar — Figma: size-32 circle */
+.tc-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  object-fit: cover; flex-shrink: 0;
+}
+.tc-avatar-ph {
+  width: 32px; height: 32px; border-radius: 50%;
+  flex-shrink: 0; display: grid; place-items: center;
+  font-size: 13px; font-weight: 700; color: #fff;
+}
+/* 作者名 — Figma: font-size 20, color #737780 */
+.tc-author-name {
+  flex: 1; font-size: 20px; color: #737780;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* 点赞区 — Figma: gap-6 items-center */
+.tc-likes {
+  display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+}
+/* like icon — Figma: size-28 */
+.tc-like-icon { width: 28px; height: 28px; display: block; }
+/* like count — Figma: font-size 24, color #596582 */
+.tc-like-count { font-size: 24px; color: #596582; font-weight: 500; white-space: nowrap; }
+
+/* ============================================================
+   底部导航 — Figma node 482:12438  1:1
+   总高度 168px = 导航栏(~100px) + 安全区(~68px)
+   ============================================================ */
+
+/* 根容器：flex-shrink-0，撑满宽度 */
+.fnav-root {
+  flex-shrink: 0;
+  width: 750px;
+  background: #fff;
+  position: relative; z-index: 5;
+}
+
+/* 主导航栏 — Figma: bg white, drop-shadow 0 -1 0 rgba(51,51,51,.06)
+   flex gap-102px justify-center items-start py-18px */
+.fnav-bar {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 102px;
+  padding: 18px 0 0;
+  background: #fff;
+  box-shadow: 0 -1px 0 rgba(51,51,51,.06);
+}
+
+/* 每个导航项：flex-col items-center w-48px */
+.fnav-item {
+  display: flex; flex-direction: column; align-items: center;
+  width: 48px;
+  border: none; background: none; cursor: pointer; padding: 0;
+  gap: 0;
+  transition: opacity .15s;
+}
+.fnav-item:active { opacity: .65; }
+
+/* 图标容器：48×48，相对定位 */
+.fnav-icon {
+  position: relative;
+  width: 48px; height: 48px;
+  flex-shrink: 0;
+}
+
+/* bg 图层：absolute inset-0 全尺寸 */
+.fnav-icon-bg {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+}
+
+/* fg 图层容器：inset 由 style 属性内联指定（1:1 Figma 数值） */
+.fnav-icon-fg-wrap {
+  position: absolute;
+  /* inset set inline per item */
+}
+.fnav-icon-fg-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+}
+
+/* 标签文字 — Figma: PingFang SC Medium 20px lh-26px #babec3 */
+.fnav-label {
+  font-family: "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 20px; font-weight: 500;
+  line-height: 26px;
+  color: #babec3;
+  text-align: center;
+  white-space: nowrap;
+}
+/* 选中态文字 — Figma: #05d2c4 */
+.fnav-label--active { color: #05d2c4; }
+
+/* 安全区组件 — Figma: 通用/底部/安全组件
+   bg white, pt-42 pb-16 px-10, child: rgba(0,0,0,0.8) h-10 rounded-5 w-250 */
+.fnav-safe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 42px 10px 16px;
+  background: #fff;
+  width: 750px;
+}
+.fnav-indicator {
+  width: 250px; height: 10px;
+  background: rgba(0,0,0,.8);
+  border-radius: 5px;
+}
+
+.h-list-end {
+  text-align: center; font-size: 20px; color: #ccc;
+  padding: 20px 0 80px; letter-spacing: .3px;
+}

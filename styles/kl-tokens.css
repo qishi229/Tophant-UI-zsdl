@@ -1,0 +1,448 @@
+/*
+  KnowledgeLand APP Design Tokens
+  Source: Figma node 164:6606, Color Usage Specification
+  Usage: import this file before page/component styles.
+*/
+
+:root,
+[data-kl-theme="light"] {
+  color-scheme: light;
+
+  /* Primitive brand */
+  --kl-primitive-brand-50: #eafbf9;
+  --kl-primitive-brand-100: #c9f6f2;
+  --kl-primitive-brand-200: #a1efe8;
+  --kl-primitive-brand-300: #6fe6db;
+  --kl-primitive-brand-400: #36dccf;
+  --kl-primitive-brand-500: #05d2c4;
+  --kl-primitive-brand-600: #04bcb9;
+  --kl-primitive-brand-700: #049c9a;
+  --kl-primitive-brand-800: #057b7b;
+  --kl-primitive-brand-900: #055b5c;
+
+  /* Primitive neutral */
+  --kl-primitive-neutral-0: #ffffff;
+  --kl-primitive-neutral-50: #f5f6fa;
+  --kl-primitive-neutral-100: #f0f1f7;
+  --kl-primitive-neutral-200: #e6e8f0;
+  --kl-primitive-neutral-300: #b6bed3;
+  --kl-primitive-neutral-400: #a8acb6;
+  --kl-primitive-neutral-500: #999999;
+  --kl-primitive-neutral-600: #7a7b7c;
+  --kl-primitive-neutral-700: #5a5d60;
+  --kl-primitive-neutral-800: #36383b;
+  --kl-primitive-neutral-900: #131415;
+
+  /* Primitive accent and info */
+  --kl-primitive-accent-50: #fff9e1;
+  --kl-primitive-accent-100: #fff0b5;
+  --kl-primitive-accent-200: #ffe680;
+  --kl-primitive-accent-300: #ffda4d;
+  --kl-primitive-accent-400: #ffcf1f;
+  --kl-primitive-accent-500: #ffc600;
+  --kl-primitive-accent-600: #d9a800;
+  --kl-primitive-accent-700: #b38600;
+  --kl-primitive-accent-800: #8c6600;
+  --kl-primitive-accent-900: #664800;
+  --kl-primitive-blue-50: #eef6ff;
+  --kl-primitive-blue-100: #d8eaff;
+  --kl-primitive-blue-200: #b7d8ff;
+  --kl-primitive-blue-300: #86beff;
+  --kl-primitive-blue-400: #4e9fff;
+  --kl-primitive-blue-500: #1d84f2;
+  --kl-primitive-blue-600: #0f69c7;
+  --kl-primitive-blue-700: #0c539c;
+  --kl-primitive-blue-800: #0b3e73;
+  --kl-primitive-blue-900: #092b4f;
+
+  /* Primitive function */
+  --kl-primitive-success: #05d2c4;
+  --kl-primitive-warning: #ffc600;
+  --kl-primitive-error: #ff441f;
+  --kl-primitive-info: #1d84f2;
+  --kl-primitive-overlay-black: rgba(0, 0, 0, 0.6);
+  --kl-primitive-brand-gradient: linear-gradient(45deg, #06e4cd 0%, #04bcb9 100%);
+
+  /* Semantic background */
+  --kl-semantic-bg-canvas: #f5f6fa;
+  --kl-semantic-bg-surface: #ffffff;
+  --kl-semantic-bg-surface-subtle: #f5f6fa;
+  --kl-semantic-bg-inverse: #131415;
+  --kl-semantic-bg-overlay: rgba(0, 0, 0, 0.6);
+  --kl-semantic-bg-brand: #05d2c4;
+  --kl-semantic-bg-brand-soft: #eafbf9;
+  --kl-semantic-bg-warning-soft: #fff9e1;
+  --kl-semantic-bg-info-soft: #eef6ff;
+  --kl-semantic-bg-disabled: #f5f6fa;
+
+  /* Semantic text */
+  --kl-semantic-text-primary: #131415;
+  --kl-semantic-text-secondary: #36383b;
+  --kl-semantic-text-tertiary: #5a5d60;
+  --kl-semantic-text-placeholder: #999999;
+  --kl-semantic-text-disabled: #b6bed3;
+  --kl-semantic-text-inverse: #ffffff;
+  --kl-semantic-text-link: #05d2c4;
+  --kl-semantic-text-brand: #05d2c4;
+  --kl-semantic-text-warning: #b38600;
+  --kl-semantic-text-info: #0c539c;
+
+  /* Semantic border */
+  --kl-semantic-border-subtle: #e6e8f0;
+  --kl-semantic-border-default: #e6e8f0;
+  --kl-semantic-border-strong: #b6bed3;
+  --kl-semantic-border-focus: #05d2c4;
+  --kl-semantic-border-brand: #6fe6db;
+  --kl-semantic-border-warning: #ffda4d;
+  --kl-semantic-border-disabled: #e6e8f0;
+
+  /* Semantic icon */
+  --kl-semantic-icon-primary: #36383b;
+  --kl-semantic-icon-secondary: #5a5d60;
+  --kl-semantic-icon-inverse: #ffffff;
+  --kl-semantic-icon-brand: #05d2c4;
+
+  /* Semantic status */
+  --kl-semantic-status-success: #05d2c4;
+  --kl-semantic-status-success-bg: #eafbf9;
+  --kl-semantic-status-success-border: #a1efe8;
+  --kl-semantic-status-success-text: #049c9a;
+  --kl-semantic-status-warning: #ffc600;
+  --kl-semantic-status-warning-bg: #fff9e1;
+  --kl-semantic-status-warning-border: #ffe680;
+  --kl-semantic-status-warning-text: #b38600;
+  --kl-semantic-status-info: #1d84f2;
+  --kl-semantic-status-info-bg: #eef6ff;
+  --kl-semantic-status-info-border: #b7d8ff;
+  --kl-semantic-status-info-text: #0c539c;
+  --kl-semantic-status-error: #ff441f;
+  --kl-semantic-status-error-bg: #ffece9;
+  --kl-semantic-status-error-border: #ffbeb1;
+  --kl-semantic-status-error-text: #ff441f;
+
+  /* Semantic action */
+  --kl-semantic-action-primary-bg: #05d2c4;
+  --kl-semantic-action-primary-bg-hover: #04bcb9;
+  --kl-semantic-action-primary-bg-pressed: #049c9a;
+  --kl-semantic-action-primary-text: #ffffff;
+  --kl-semantic-action-secondary-bg: #ffffff;
+  --kl-semantic-action-secondary-bg-hover: #f5f6fa;
+  --kl-semantic-action-secondary-text: #131415;
+  --kl-semantic-action-secondary-border: #e6e8f0;
+
+  /* Typography */
+  --kl-font-family-zh: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --kl-font-family-en: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --kl-font-family-num: "Barlow", "DIN Alternate", "SF Pro Display", -apple-system, sans-serif;
+  --kl-font-family-base: var(--kl-font-family-zh);
+  --kl-font-size-large-title: 34px;
+  --kl-line-height-large-title: 44px;
+  --kl-font-size-title-1: 32px;
+  --kl-line-height-title-1: 42px;
+  --kl-font-size-title-2: 30px;
+  --kl-line-height-title-2: 40px;
+  --kl-font-size-title-3: 28px;
+  --kl-line-height-title-3: 36px;
+  --kl-font-size-headline: 26px;
+  --kl-line-height-headline: 32px;
+  --kl-font-size-body: 24px;
+  --kl-line-height-body: 30px;
+  --kl-font-size-footnote: 22px;
+  --kl-line-height-footnote: 24px;
+  --kl-font-size-caption-1: 20px;
+  --kl-line-height-caption-1: 20px;
+  --kl-letter-spacing-default: 0;
+
+  /* Layout, shape, elevation, motion */
+  --kl-space-4: 4px;
+  --kl-space-8: 8px;
+  --kl-space-12: 12px;
+  --kl-space-16: 16px;
+  --kl-space-20: 20px;
+  --kl-space-24: 24px;
+  --kl-space-28: 28px;
+  --kl-space-32: 32px;
+  --kl-space-40: 40px;
+  --kl-radius-sm: 12px;
+  --kl-radius-md: 16px;
+  --kl-radius-lg: 28px;
+  --kl-radius-pill: 999px;
+  --kl-border-width: 1px;
+  --kl-shadow-surface: 0 10px 30px rgba(16, 24, 40, 0.08);
+  --kl-duration-fast: 160ms;
+  --kl-duration-normal: 240ms;
+  --kl-easing-standard: ease;
+}
+
+[data-kl-theme="dark"] {
+  color-scheme: dark;
+  --kl-primitive-success: #36dccf;
+  --kl-primitive-warning: #ffcf1f;
+  --kl-primitive-error: #ff694c;
+  --kl-primitive-info: #4e9fff;
+  --kl-primitive-overlay-black: rgba(0, 0, 0, 0.7);
+
+  --kl-semantic-bg-canvas: #131415;
+  --kl-semantic-bg-surface: #36383b;
+  --kl-semantic-bg-surface-subtle: #36383b;
+  --kl-semantic-bg-inverse: #ffffff;
+  --kl-semantic-bg-overlay: rgba(0, 0, 0, 0.7);
+  --kl-semantic-bg-brand: #36dccf;
+  --kl-semantic-bg-brand-soft: #055b5c;
+  --kl-semantic-bg-warning-soft: #664800;
+  --kl-semantic-bg-info-soft: #092b4f;
+  --kl-semantic-bg-disabled: #36383b;
+
+  --kl-semantic-text-primary: #ffffff;
+  --kl-semantic-text-secondary: #e6e8f0;
+  --kl-semantic-text-tertiary: #b6bed3;
+  --kl-semantic-text-placeholder: #a8acb6;
+  --kl-semantic-text-disabled: #a8acb6;
+  --kl-semantic-text-inverse: #131415;
+  --kl-semantic-text-link: #36dccf;
+  --kl-semantic-text-brand: #36dccf;
+  --kl-semantic-text-warning: #ffda4d;
+  --kl-semantic-text-info: #86beff;
+
+  --kl-semantic-border-subtle: #36383b;
+  --kl-semantic-border-default: #5a5d60;
+  --kl-semantic-border-strong: #7a7b7c;
+  --kl-semantic-border-focus: #36dccf;
+  --kl-semantic-border-brand: #05d2c4;
+  --kl-semantic-border-warning: #ffc600;
+  --kl-semantic-border-disabled: #36383b;
+
+  --kl-semantic-icon-primary: #ffffff;
+  --kl-semantic-icon-secondary: #b6bed3;
+  --kl-semantic-icon-inverse: #131415;
+  --kl-semantic-icon-brand: #36dccf;
+
+  --kl-semantic-status-success: #6fe6db;
+  --kl-semantic-status-success-bg: #055b5c;
+  --kl-semantic-status-success-border: #049c9a;
+  --kl-semantic-status-success-text: #6fe6db;
+  --kl-semantic-status-warning: #ffda4d;
+  --kl-semantic-status-warning-bg: #664800;
+  --kl-semantic-status-warning-border: #b38600;
+  --kl-semantic-status-warning-text: #ffda4d;
+  --kl-semantic-status-info: #86beff;
+  --kl-semantic-status-info-bg: #092b4f;
+  --kl-semantic-status-info-border: #0c539c;
+  --kl-semantic-status-info-text: #86beff;
+  --kl-semantic-status-error: #ff694c;
+  --kl-semantic-status-error-bg: #401108;
+  --kl-semantic-status-error-border: #992913;
+  --kl-semantic-status-error-text: #ff694c;
+
+  --kl-semantic-action-primary-bg: #36dccf;
+  --kl-semantic-action-primary-bg-hover: #05d2c4;
+  --kl-semantic-action-primary-bg-pressed: #04bcb9;
+  --kl-semantic-action-primary-text: #ffffff;
+  --kl-semantic-action-secondary-bg: #36383b;
+  --kl-semantic-action-secondary-bg-hover: #5a5d60;
+  --kl-semantic-action-secondary-text: #ffffff;
+  --kl-semantic-action-secondary-border: #5a5d60;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--kl-font-family-base);
+  color: var(--kl-semantic-text-primary);
+  background: var(--kl-semantic-bg-canvas);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+.kl-app {
+  min-height: 100vh;
+  color: var(--kl-semantic-text-primary);
+  background: var(--kl-semantic-bg-canvas);
+}
+
+.kl-surface {
+  background: var(--kl-semantic-bg-surface);
+  border: var(--kl-border-width) solid var(--kl-semantic-border-subtle);
+  border-radius: var(--kl-radius-lg);
+}
+
+.kl-panel {
+  padding: var(--kl-space-28);
+  background: var(--kl-semantic-bg-surface);
+  border: var(--kl-border-width) solid var(--kl-semantic-border-default);
+  border-radius: var(--kl-radius-lg);
+  box-shadow: var(--kl-shadow-surface);
+}
+
+.kl-card {
+  padding: var(--kl-space-24);
+  background: var(--kl-semantic-bg-surface);
+  border: var(--kl-border-width) solid var(--kl-semantic-border-subtle);
+  border-radius: var(--kl-radius-md);
+}
+
+.kl-title {
+  margin: 0;
+  color: var(--kl-semantic-text-primary);
+  font-size: var(--kl-font-size-title-2);
+  line-height: var(--kl-line-height-title-2);
+  font-weight: 500;
+  letter-spacing: var(--kl-letter-spacing-default);
+}
+
+.kl-body {
+  margin: 0;
+  color: var(--kl-semantic-text-secondary);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.kl-meta {
+  margin: 0;
+  color: var(--kl-semantic-text-tertiary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.kl-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kl-space-8);
+  min-height: 44px;
+  padding: 0 var(--kl-space-16);
+  border: 0;
+  border-radius: var(--kl-radius-md);
+  cursor: pointer;
+  transition:
+    background-color var(--kl-duration-fast) var(--kl-easing-standard),
+    border-color var(--kl-duration-fast) var(--kl-easing-standard),
+    color var(--kl-duration-fast) var(--kl-easing-standard),
+    opacity var(--kl-duration-fast) var(--kl-easing-standard);
+}
+
+.kl-button--primary {
+  color: var(--kl-semantic-action-primary-text);
+  background: var(--kl-semantic-action-primary-bg);
+}
+
+.kl-button--primary:hover {
+  background: var(--kl-semantic-action-primary-bg-hover);
+}
+
+.kl-button--primary:active {
+  background: var(--kl-semantic-action-primary-bg-pressed);
+}
+
+.kl-button--secondary {
+  color: var(--kl-semantic-action-secondary-text);
+  background: var(--kl-semantic-action-secondary-bg);
+  border: var(--kl-border-width) solid var(--kl-semantic-action-secondary-border);
+}
+
+.kl-button--secondary:hover {
+  background: var(--kl-semantic-action-secondary-bg-hover);
+}
+
+.kl-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--kl-space-16);
+  color: var(--kl-semantic-text-primary);
+  background: var(--kl-semantic-bg-surface);
+  border: var(--kl-border-width) solid var(--kl-semantic-border-default);
+  border-radius: var(--kl-radius-md);
+  outline: none;
+}
+
+.kl-input::placeholder {
+  color: var(--kl-semantic-text-placeholder);
+}
+
+.kl-input:focus {
+  border-color: var(--kl-semantic-border-focus);
+}
+
+.kl-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 var(--kl-space-12);
+  color: var(--kl-semantic-text-brand);
+  background: var(--kl-semantic-bg-brand-soft);
+  border-radius: var(--kl-radius-pill);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.kl-status {
+  padding: var(--kl-space-12) var(--kl-space-16);
+  border: var(--kl-border-width) solid;
+  border-radius: var(--kl-radius-md);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.kl-status--success {
+  color: var(--kl-semantic-status-success-text);
+  background: var(--kl-semantic-status-success-bg);
+  border-color: var(--kl-semantic-status-success-border);
+}
+
+.kl-status--warning {
+  color: var(--kl-semantic-status-warning-text);
+  background: var(--kl-semantic-status-warning-bg);
+  border-color: var(--kl-semantic-status-warning-border);
+}
+
+.kl-status--info {
+  color: var(--kl-semantic-status-info-text);
+  background: var(--kl-semantic-status-info-bg);
+  border-color: var(--kl-semantic-status-info-border);
+}
+
+.kl-status--error {
+  color: var(--kl-semantic-status-error-text);
+  background: var(--kl-semantic-status-error-bg);
+  border-color: var(--kl-semantic-status-error-border);
+}
+
+.is-disabled,
+[disabled] {
+  cursor: not-allowed;
+  opacity: 0.56;
+}
+
+.u-kl-text-secondary {
+  color: var(--kl-semantic-text-secondary) !important;
+}
+
+.u-kl-text-tertiary {
+  color: var(--kl-semantic-text-tertiary) !important;
+}
+
+.u-kl-bg-brand-gradient {
+  background: var(--kl-primitive-brand-gradient) !important;
+}

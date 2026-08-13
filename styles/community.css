@@ -1,0 +1,933 @@
+/* ============================================================
+   知识大陆 · 社区 — community.css
+   覆盖 home.css，新增社区段落控制器 + 两种卡片样式
+   ============================================================ */
+
+/* ---- 方案切换 CSS 变量 ---- */
+:root {
+  --scheme-accent:      #05D2C4;
+  --scheme-hot-from:    #FF6868;
+  --scheme-hot-to:      #FF9C9C;
+  --scheme-bg-subtle:   #F5F6FA;
+  --scheme-subnav-from: #FFFFFF;
+  --scheme-subnav-to:   #F5F6FA;
+}
+/* 方案二：与方案一相同，待手动调整 */
+html.scheme-2 {
+  --scheme-accent:      #05D2C4;
+  --scheme-hot-from:    #FF6868;
+  --scheme-hot-to:      #FF9C9C;
+  --scheme-bg-subtle:   #F5F6FA;
+  --scheme-subnav-from: #FFFFFF;
+  --scheme-subnav-to:   #F5F6FA;
+}
+
+/* ============================================================
+   方案二 — AppBar 重构：主标题「社区」+ 二级Tab 绿线选中
+   ============================================================ */
+html.scheme-2 .h-appbar {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 32px 16px;
+  gap: 42px;
+}
+html.scheme-2 .h-appbar::before {
+  content: none;
+}
+/* 方案二主标题：icon + wordmark 左对齐（Figma 647:28989）*/
+html.scheme-2 .h-appbar-title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+html.scheme-2 .h-appbar-title-icon {
+  width: 40px;
+  height: 40px;
+  display: block;
+  flex-shrink: 0;
+}
+html.scheme-2 .h-appbar-title-wordmark {
+  height: 32px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+/* 搜索/发布按钮移到右上角 */
+html.scheme-2 .h-appbar-actions {
+  position: absolute;
+  right: 32px;
+  top: 20px;
+}
+/* 二级 Tab：纯文字 + 底部绿线 */
+html.scheme-2 .h-appbar-tabs {
+  gap: 40px;
+}
+html.scheme-2 .h-tab-zc-icon,
+html.scheme-2 .h-tab-dis-icon,
+html.scheme-2 .h-tab-wordmark,
+html.scheme-2 .h-tab-wordmark--dis {
+  display: none;
+}
+html.scheme-2 .h-appbar-tab {
+  font-size: 32px;
+  font-weight: 700;
+  color: #949494;
+  gap: 0;
+  padding: 0 0 10px 0;
+  border-radius: 0;
+  background: none;
+  position: relative;
+}
+html.scheme-2 .h-appbar-tab.is-active {
+  font-weight: 700;
+  color: #131415;
+}
+html.scheme-2 .h-appbar-tab::before {
+  display: inline;
+}
+html.scheme-2 .h-appbar-tab:nth-child(1)::before { content: "种草"; }
+html.scheme-2 .h-appbar-tab:nth-child(2)::before { content: "讨论"; }
+/* 绿线下划线 */
+html.scheme-2 .h-appbar-tab::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--scheme-accent);
+  border-radius: 1.5px;
+  display: block;
+  opacity: 0;
+  transition: opacity .15s;
+}
+html.scheme-2 .h-appbar-tab.is-active::after {
+  opacity: 1;
+}
+
+/* ---- AppBar 透明背景 ---- */
+.h-appbar {
+  background: transparent;
+}
+/* 方案二主标题容器（方案一隐藏）*/
+.h-appbar-title { display: none; }
+
+/* ---- AppBar 内联 Tab（图标 + wordmark，选中态加粗）---- */
+.h-appbar-tabs {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.h-appbar-tab {
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: var(--kl-font-family-zh);
+  font-size: 36px;
+  font-weight: 400;
+  color: #3d4047;
+  cursor: pointer;
+  letter-spacing: -.5px;
+  line-height: 1;
+  transition: color .15s, font-weight .15s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.h-appbar-tab.is-active {
+  font-weight: 700;
+  color: #131415;
+}
+.h-appbar-tab::after { display: none; }
+
+.h-appbar-tab-icon { display: none; }
+
+/* ---- 种草 tab 图标 ---- */
+.h-tab-zc-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #ff664f;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .15s;
+}
+.h-appbar-tab:not(.is-active) .h-tab-zc-icon { opacity: 0.45; }
+.h-tab-zc-flame {
+  width: 21px;
+  height: 24px;
+  display: block;
+  object-fit: contain;
+}
+
+/* ---- 社区 tab 图标 ---- */
+.h-tab-dis-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .15s;
+}
+.h-appbar-tab:not(.is-active) .h-tab-dis-icon { opacity: 0.45; }
+.h-tab-dis-img {
+  width: 36px;
+  height: 36px;
+  display: block;
+  object-fit: contain;
+}
+
+/* ---- wordmark ---- */
+.h-tab-wordmark {
+  height: 30px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+  transition: opacity .15s;
+}
+.h-tab-wordmark--dis { height: 30px; width: auto; }
+.h-appbar-tab:not(.is-active) .h-tab-wordmark { opacity: 0.45; }
+
+
+.com-segment { display: none; }
+
+/* ---- 种草子导航（面形 pill，与一级下划线风格区分）---- */
+.zc-subnav {
+  flex-shrink: 0;
+  display: flex;
+  gap: 16px;
+  padding: 16px 32px;
+  background: #F5F6FA;
+  position: relative;
+  z-index: 2;
+}
+/* 方案二：透明底 */
+.zc-sub-btn {
+  border: none;
+  background: #fff;
+  padding: 10px 28px;
+  font-family: var(--kl-font-family-zh);
+  font-size: 24px;
+  font-weight: 400;
+  color: #5a5d60;
+  cursor: pointer;
+  border-radius: 100px;
+  white-space: nowrap;
+  transition: background .15s, color .15s, font-weight .15s;
+  line-height: 1.4;
+}
+.zc-sub-btn.is-active {
+  background: var(--scheme-accent);
+  color: #fff;
+  font-weight: 600;
+}
+.zc-sub-btn::after { display: none; }
+
+/* ---- 面板显隐 ---- */
+.com-panel { display: none; flex-direction: column; flex: 1; overflow: hidden; }
+.com-panel.is-active { display: flex; }
+
+/* ---- 滚动区（复用 h-scroll 结构）---- */
+.com-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  background: var(--scheme-bg-subtle);
+}
+.com-scroll::-webkit-scrollbar { display: none; }
+
+/* ============================================================
+   种草热榜（全宽，移除左侧讨论卡）
+   ============================================================ */
+.h-feat-full {
+  padding: 12px 20px 16px;
+  background: linear-gradient(180deg, transparent 0, var(--scheme-bg-subtle) 100%);
+}
+.h-feat-score-full {
+  background: linear-gradient(180deg, var(--scheme-hot-from) 0%, var(--scheme-hot-to) 100%);
+  border-radius: 24px;
+  padding: 20px 20px 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform .15s;
+}
+.h-feat-score-full:active { transform: scale(.98); }
+.h-feat-score-full .h-feat-score-header {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 16px;
+}
+/* 横排榜单 */
+.h-score-row {
+  display: flex;
+  gap: 12px;
+  overflow: hidden;
+}
+.h-score-col-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(255,255,255,.15);
+  border-radius: 14px;
+  padding: 12px;
+  min-width: 0;
+}
+/* 缩略图容器（relative 供标签定位） */
+.h-score-col-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.h-score-col-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: rgba(255,255,255,.9);
+  display: block;
+}
+/* TOP 标签：叠在缩略图左上角 */
+.h-score-col-tag {
+  position: absolute;
+  top: 0; left: 0;
+  width: 52px; height: 24px;
+  display: flex; align-items: center;
+  border-radius: 10px 0 10px 0;
+  overflow: visible;
+}
+.h-score-col-tag-bg {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+}
+.h-score-col-tag-text {
+  position: relative;
+  font-family: "Montserrat", "DIN Alternate", sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 18px;
+  color: #fff;
+  line-height: 1;
+  margin-left: 6px;
+  letter-spacing: -.3px;
+  white-space: nowrap;
+}
+.h-score-col-name {
+  font-size: 20px; color: #fff;
+  font-weight: 500;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.h-score-col-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.h-score-col-price {
+  font-size: 20px; font-weight: 700;
+  color: rgba(255,255,255,.9);
+  font-family: var(--kl-font-family-num);
+}
+.h-score-col-wants {
+  font-size: 17px; font-weight: 400;
+  color: rgba(255,255,255,.55);
+  white-space: nowrap;
+}
+.h-score-enter-full {
+  margin-top: 14px; padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  font-size: 20px; color: rgba(255,255,255,.5);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+
+/* ============================================================
+   种草笔记卡片  1:1 Figma 456:9475
+   ============================================================ */
+.note-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  cursor: pointer;
+}
+
+/* —— 作者行 —— */
+.note-author-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+}
+.note-avatar {
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+  background: #e6e8f0;
+}
+.note-author-info {
+  flex: 1; min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.note-author-name {
+  font-size: 28px; color: #131415;
+  line-height: normal;
+  font-weight: 400;
+}
+.note-view-count {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 20px; color: #949494;
+  margin-top: 2px;
+}
+.note-view-icon { width: 20px; height: 20px; flex-shrink: 0; }
+.note-share-btn {
+  border: none; background: none; padding: 0;
+  width: 32px; height: 32px;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.note-share-icon { width: 32px; height: 32px; display: block; }
+
+/* —— 正文区 —— */
+.note-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+.note-content-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.note-text {
+  font-size: 28px; color: #36383b;
+  line-height: 44px;
+  font-weight: 400;
+}
+/* 种草笔记面板 — 正文最多3行 */
+#zcNotesFeed .note-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* 最新种草电报卡 — 描述最多2行 */
+.lt-tele-text .note-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* —— PDF 挂件 —— */
+.note-widget-pdf-row {
+  background: #f5f6f8;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px;
+}
+.note-widget-pdf-icon {
+  width: 60px; height: 60px;
+  flex-shrink: 0;
+  display: block;
+}
+.note-widget-pdf-name {
+  font-size: 24px; color: #131415;
+  line-height: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* —— 商品挂件（种草挂件-列表，无价格，带 tag_zc）—— */
+.note-widget-product {
+  background: #f5f6f8;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 20px 10px 10px;
+}
+.note-widget-product-img {
+  width: 100px; height: 100px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+  background: #e6e8f0;
+}
+/* Figma I456:9497;461:12072 — inner: 列方向，name + meta行 */
+.note-widget-product-inner {
+  flex: 1; min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.note-widget-product-name {
+  font-size: 24px; color: #131415;
+  line-height: 36px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 价格 + 想要数 + tag_zc 横排 */
+.note-widget-product-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.note-widget-tag-zc {
+  width: 84px; height: 30px;
+  flex-shrink: 0;
+  display: block;
+}
+.note-widget-wants {
+  font-size: 20px;
+  color: #949494;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.note-widget-meta-spacer {
+  flex: 1;
+}
+
+/* —— 底部操作栏（卡片_帮会）—— */
+.note-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.note-guild-badge {
+  background: #f5f5f9;
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.note-guild-avatar {
+  width: 32px; height: 32px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+}
+.note-guild-name {
+  font-size: 26px; color: #6f6f6f;
+  line-height: 32px;
+  white-space: nowrap;
+  font-weight: 400;
+}
+.note-actions {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-shrink: 0;
+}
+.note-action-btn {
+  display: flex; align-items: center; gap: 8px;
+  border: none; background: none; padding: 0; cursor: pointer;
+}
+.note-action-icon { width: 28px; height: 28px; display: block; flex-shrink: 0; }
+.note-action-count {
+  font-size: 24px; color: #596582;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   种草电报卡片  (Figma 516:14670  全宽横排)
+   ============================================================ */
+.tele-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 30px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.tele-cover {
+  width: 140px; height: 187px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+  background: #e6e8f0;
+  border: 2px solid rgba(255,255,255,.8);
+}
+.tele-content {
+  flex: 1; min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.tele-meta { display: flex; flex-direction: column; gap: 16px; }
+.tele-title {
+  font-size: 30px; font-weight: 500; color: #131415;
+  line-height: 40px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tele-desc {
+  font-size: 24px; color: #36383b;
+  line-height: 40px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tele-footer {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.tele-author-row {
+  flex: 1; min-width: 0;
+  display: flex; align-items: center; gap: 8px;
+}
+.tele-author-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #e6e8f0;
+}
+.tele-author-name {
+  flex: 1; min-width: 0;
+  font-size: 20px; color: #737780;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tele-likes {
+  display: flex; align-items: center; gap: 6px;
+  flex-shrink: 0;
+}
+.tele-like-icon { width: 28px; height: 28px; }
+.tele-like-count { font-size: 24px; color: #596582; font-weight: 500; }
+
+/* ============================================================
+   讨论面板 — 电报热议模块
+   ============================================================ */
+.dis-hot-wrap {
+  background: #fff;
+  margin: 12px 20px 24px;
+  border-radius: 16px;
+  padding: 24px 24px 28px;
+}
+
+.dis-hot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.dis-hot-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 30px;
+  font-weight: 700;
+  color: #131415;
+  line-height: 1;
+}
+
+.dis-hot-flame {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.dis-hot-more {
+  border: none;
+  background: none;
+  font-size: 22px;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+}
+
+/* 热议条目列表 — 2列网格 */
+.dis-hot-list {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  column-gap: 20px;
+  row-gap: 0;
+}
+
+.dis-hot-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  cursor: pointer;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.dis-hot-item:nth-last-child(-n+2) {
+  padding-bottom: 0;
+}
+
+/* 排名数字 */
+.dis-hot-rank {
+  font-size: 26px;
+  font-weight: 800;
+  width: 26px;
+  min-width: 26px;
+  text-align: center;
+  flex-shrink: 0;
+  line-height: 1.2;
+  font-family: "DIN Alternate", "PingFang SC", sans-serif;
+}
+.dis-hot-rank.r1 { color: #ff4d4f; }
+.dis-hot-rank.r2 { color: #ff7a45; }
+.dis-hot-rank.r3 { color: #ffa940; }
+.dis-hot-rank.rn { color: #b6bed3; }
+
+/* 条目内容 */
+.dis-hot-content {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dis-hot-item-title {
+  font-size: 24px;
+  font-weight: 500;
+  color: #131415;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.dis-hot-item-count {
+  font-size: 20px;
+  color: #999;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 封面缩略图（3:4 比例）*/
+.dis-hot-thumb {
+  width: 72px;
+  height: 96px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #f0f1f7;
+  display: block;
+}
+
+
+/* 最新种草时间戳标签 */
+.zc-latest-ts {
+  position: absolute;
+  top: 20px; right: 20px;
+  font-size: 20px;
+  color: #b6bed3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---- 讨论面板二级 Tab — 与种草 pill 风格一致 ---- */
+#panelDis .h-tabbar {
+  gap: 16px;
+  padding: 16px 32px;
+  background: transparent;
+  border-bottom: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+#panelDis .h-tabbar::-webkit-scrollbar { display: none; }
+#panelDis .h-tab {
+  flex-direction: row;
+  gap: 0;
+  background: #fff;
+  border-radius: 100px;
+  padding: 10px 28px;
+  white-space: nowrap;
+  transition: background .15s;
+}
+#panelDis .h-tab.is-active {
+  background: var(--scheme-accent);
+}
+#panelDis .h-tab-text {
+  font-size: 24px;
+  font-weight: 400;
+  color: #5a5d60;
+  line-height: 1.4;
+  transition: color .15s, font-weight .15s;
+}
+#panelDis .h-tab.is-active .h-tab-text {
+  color: #fff;
+  font-weight: 600;
+}
+#panelDis .h-tab-indicator { display: none; }
+#panelDis .h-tab-wechat-icon {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff);
+}
+
+/* ---- zc-feed 容器（种草笔记/电报/最新 共用）---- */
+.zc-feed {
+  padding: 16px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---- 商品挂件价格（种草电报/最新种草）---- */
+.note-widget-price {
+  flex-shrink: 0;
+  color: var(--scheme-accent);
+  font-size: 24px;
+  font-weight: 700;
+  font-family: var(--kl-font-family-num);
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+}
+.note-widget-price span { font-size: 20px; font-family: var(--kl-font-family-zh); font-weight: 400; }
+
+/* ---- 最新种草电报卡片内元素 ---- */
+/* 左文右图容器 */
+.lt-tele-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.lt-tele-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lt-tele-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #131415;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lt-tele-cover {
+  width: 160px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+  background: #e6e8f0;
+  aspect-ratio: 3/4;
+}
+
+/* ============================================================
+   Tweaks 切换面板 — 底右角浮动
+   ============================================================ */
+.tweaks-panel {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 8px;
+}
+.tweaks-toggle {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 17px;
+  border: 1px solid #E5E5E5;
+  background: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,.10);
+  transition: background .15s, box-shadow .15s;
+  font-size: 20px;
+  font-weight: 500;
+  color: #5A5D60;
+  font-family: inherit;
+  white-space: nowrap;
+  width: auto;
+  line-height: 1;
+}
+.tweaks-toggle:hover {
+  background: #FAFAFA;
+  box-shadow: 0 6px 20px rgba(0,0,0,.14);
+}
+.tweaks-options {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  background: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.12);
+  min-width: 160px;
+}
+.tweaks-panel.is-open .tweaks-options {
+  display: flex;
+}
+.tweaks-opt {
+  border: none;
+  background: transparent;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #3D4047;
+  cursor: pointer;
+  text-align: left;
+  transition: background .12s, color .12s;
+  white-space: nowrap;
+}
+.tweaks-opt:hover {
+  background: #F5F6FA;
+}
+.tweaks-opt.is-active {
+  background: var(--scheme-accent);
+  color: #fff;
+  font-weight: 600;
+}

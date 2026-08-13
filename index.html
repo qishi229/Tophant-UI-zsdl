@@ -1,0 +1,260 @@
+<!DOCTYPE html><!-- v9-widget-meta-order -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>知识大陆 · 社区</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/kl-tokens.css" />
+  <link rel="stylesheet" href="./styles/home.css" />
+  <link rel="stylesheet" href="./styles/community.css" />
+</head>
+<body>
+  <div class="stage">
+    <div class="canvas" id="canvas">
+
+      <!-- ① 状态栏 -->
+      <div class="h-statusbar">
+        <div class="h-sb-time">
+          <img src="./assets/9b7bde1c6a886dad4d4a1985de52235f57aeea76.svg" alt="9:41" style="width:66px;height:30px;display:block"/>
+        </div>
+        <div class="h-sb-icons">
+          <div class="h-sb-signal">
+            <div class="h-sb-path" style="inset:28.57% 30%  14.29% 55%"><img src="./assets/94ed43c1d70b3d9978e32d8208c1e173fdd90374.svg" style="width:100%;height:100%;display:block" alt=""/></div>
+            <div class="h-sb-path" style="inset:42.86% 52.5% 14.29% 32.5%"><img src="./assets/822418c13da450cbc8fba66656152e606c5ec6ca.svg" style="width:100%;height:100%;display:block" alt=""/></div>
+            <div class="h-sb-path" style="inset:53.57% 75%   14.29% 10%"><img src="./assets/495b6e49e065fecbbd704e853fd1f2d0d2437716.svg" style="width:100%;height:100%;display:block" alt=""/></div>
+            <div class="h-sb-path" style="inset:14.29% 7.5%  14.29% 77.5%"><img src="./assets/34bf8d193776a1a09c60c0d936fb80c154944176.svg" style="width:100%;height:100%;display:block" alt=""/></div>
+          </div>
+          <div class="h-sb-wifi">
+            <div class="h-sb-path" style="inset:63.85% 35.56% 14.29% 37.11%"><img src="./assets/553253be6c6cd2fa925b2df489d7e7a58f258592.svg" style="width:100%;height:100%;display:block" alt=""/></div>
+            <div class="h-sb-path" style="inset:39.07% 20.1%  37.26% 21.66%"><img src="./assets/26e8e56790721776dcfaf434a4cf4c7b13c3e4b2.svg" style="width:100%;height:100%;display:block" alt=""/></div>
+            <div class="h-sb-path" style="inset:14.29% 4.69%  54.84% 6.25%"><img src="./assets/739c0be62a71b1c8a31b646b4a8f64b6ed13afa1.svg" style="width:100%;height:100%;display:block" alt=""/></div>
+          </div>
+          <div class="h-sb-battery">
+            <img src="./assets/7174f9464b5b1af446fd032b99936c73aa37906b.svg" alt="" style="position:absolute;left:0;top:2px;width:46px;height:24px"/>
+            <img src="./assets/13f10ba4310435b5d80c8082b78db09a206d6c32.svg" alt="" style="position:absolute;left:48px;top:10px;width:2px;height:8px"/>
+            <div style="position:absolute;left:4px;top:50%;transform:translateY(-50%);width:38px;height:16px;background:#000;border-radius:1px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ② AppBar — 种草 / 社区 -->
+      <header class="h-appbar">
+        <!-- 方案二主标题：icon + wordmark（Figma 647:28989）-->
+        <div class="h-appbar-title">
+          <img class="h-appbar-title-icon" src="./assets/807c7f9bd4e9046f2773c1bebe01136664bb4fee.svg" alt=""/>
+          <img class="h-appbar-title-wordmark" src="./assets/wordmark_shequ_title.svg" alt="社区"/>
+        </div>
+        <div class="h-appbar-tabs">
+          <!-- 种草 tab — Figma 647:28934 -->
+          <button class="h-appbar-tab is-active" data-panel="panelZc">
+            <div class="h-tab-zc-icon">
+              <img class="h-tab-zc-flame" src="./assets/9485ae39d8100703aee37f80515499c67bac64d6.svg" alt=""/>
+            </div>
+            <img class="h-tab-wordmark" src="./assets/wordmark_zc_new.svg" alt="种草"/>
+          </button>
+          <!-- 讨论 tab — Figma 636:28891 -->
+          <button class="h-appbar-tab" data-panel="panelDis">
+            <div class="h-tab-dis-icon">
+              <img class="h-tab-dis-img" src="./assets/807c7f9bd4e9046f2773c1bebe01136664bb4fee.svg" alt=""/>
+            </div>
+            <img class="h-tab-wordmark h-tab-wordmark--dis" src="./assets/1c1b1d483f95b456037d222863ff1e0308e796e5.svg" alt="讨论"/>
+          </button>
+        </div>
+        <div class="h-appbar-actions">
+          <button class="h-icon-btn h-icon-btn--search" aria-label="搜索">
+            <img src="./assets/4efa1a9536bf85cd9f9cf44dd64fd0606276450d.svg" width="30" height="30" alt="搜索"/>
+          </button>
+          <button class="h-icon-btn h-icon-btn--new" aria-label="发布">
+            <img src="./assets/206b1dca6c5309132e241396590f4661c322f9b0.svg" width="30" height="30" alt="发布"/>
+          </button>
+        </div>
+      </header>
+
+      <!-- ================================================================
+           种草面板
+      ================================================================ -->
+      <div class="com-panel is-active" id="panelZc">
+        <!-- 子导航：最新种草 / 种草笔记 / 种草电报 — AppBar 下方固定 -->
+        <div class="zc-subnav">
+          <button class="zc-sub-btn is-active" data-sub="zcLatest">最新种草</button>
+          <button class="zc-sub-btn" data-sub="zcNotes">种草笔记</button>
+          <button class="zc-sub-btn" data-sub="zcTele">种草电报</button>
+        </div>
+
+        <div class="com-scroll">
+          <!-- 种草笔记面板 -->
+          <div id="zcNotes" class="zc-sub-panel" style="display:none">
+            <div class="zc-feed" id="zcNotesFeed"></div>
+          </div>
+
+          <!-- 种草电报面板 -->
+          <div id="zcTele" class="zc-sub-panel" style="display:none">
+            <div class="zc-feed" id="zcTeleFeed"></div>
+          </div>
+
+          <!-- 最新种草面板（默认显示） -->
+          <div id="zcLatest" class="zc-sub-panel">
+            <!-- 种草热榜（全宽）—— 仅最新种草 Tab 显示 -->
+            <div class="h-feat-full">
+              <div class="h-feat-score-full" id="enterRankingFull">
+                <div class="h-feat-score-header">
+                  <div class="h-feat-score-icon">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                      <path d="M10 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L10 14.4l-4.8 2.5.9-5.4L2.2 7.7l5.4-.8L10 2z" fill="#fff"/>
+                    </svg>
+                  </div>
+                  <span class="h-feat-score-title">种草热榜</span>
+                  <div class="h-feat-more">查看全榜 ›</div>
+                </div>
+                <div class="h-score-row" id="hScoreRowFull"></div>
+              </div>
+            </div>
+            <div class="zc-feed" id="zcLatestFeed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           讨论面板
+      ================================================================ -->
+      <div class="com-panel" id="panelDis">
+        <!-- Tab 筛选 — 保留原有分类 -->
+        <div class="h-tabbar" style="overflow-x:auto;overflow-y:hidden;">
+          <button class="h-tab is-active" data-tab="recommend">
+            <span class="h-tab-text">推荐</span>
+            <div class="h-tab-indicator">
+              <img src="./assets/5c1c065d7b846279995735fae92d64df4e5cbe26.svg" alt="" class="h-tab-ind-img h-tab-ind-sel"/>
+              <img src="./assets/78f3805d717039b7e4c13f31c3a4e264e93fdbc2.svg" alt="" class="h-tab-ind-img h-tab-ind-nor"/>
+            </div>
+          </button>
+          <button class="h-tab" data-tab="mp">
+            <span class="h-tab-text h-tab-text--icon">
+              <img src="./assets/c92c9491f424062facf078e1ba56c5c4072b437f.svg" alt="" class="h-tab-wechat-icon"/>公众号
+            </span>
+            <div class="h-tab-indicator">
+              <img src="./assets/5c1c065d7b846279995735fae92d64df4e5cbe26.svg" alt="" class="h-tab-ind-img h-tab-ind-sel"/>
+              <img src="./assets/78f3805d717039b7e4c13f31c3a4e264e93fdbc2.svg" alt="" class="h-tab-ind-img h-tab-ind-nor"/>
+            </div>
+          </button>
+          <button class="h-tab" data-tab="exp">
+            <span class="h-tab-text">经验</span>
+            <div class="h-tab-indicator">
+              <img src="./assets/5c1c065d7b846279995735fae92d64df4e5cbe26.svg" alt="" class="h-tab-ind-img h-tab-ind-sel"/>
+              <img src="./assets/78f3805d717039b7e4c13f31c3a4e264e93fdbc2.svg" alt="" class="h-tab-ind-img h-tab-ind-nor"/>
+            </div>
+          </button>
+          <button class="h-tab" data-tab="gossip">
+            <span class="h-tab-text">八卦</span>
+            <div class="h-tab-indicator">
+              <img src="./assets/5c1c065d7b846279995735fae92d64df4e5cbe26.svg" alt="" class="h-tab-ind-img h-tab-ind-sel"/>
+              <img src="./assets/78f3805d717039b7e4c13f31c3a4e264e93fdbc2.svg" alt="" class="h-tab-ind-img h-tab-ind-nor"/>
+            </div>
+          </button>
+          <button class="h-tab" data-tab="tools">
+            <span class="h-tab-text">工具</span>
+            <div class="h-tab-indicator">
+              <img src="./assets/5c1c065d7b846279995735fae92d64df4e5cbe26.svg" alt="" class="h-tab-ind-img h-tab-ind-sel"/>
+              <img src="./assets/78f3805d717039b7e4c13f31c3a4e264e93fdbc2.svg" alt="" class="h-tab-ind-img h-tab-ind-nor"/>
+            </div>
+          </button>
+          <button class="h-tab" data-tab="career">
+            <span class="h-tab-text">职场</span>
+            <div class="h-tab-indicator">
+              <img src="./assets/5c1c065d7b846279995735fae92d64df4e5cbe26.svg" alt="" class="h-tab-ind-img h-tab-ind-sel"/>
+              <img src="./assets/78f3805d717039b7e4c13f31c3a4e264e93fdbc2.svg" alt="" class="h-tab-ind-img h-tab-ind-nor"/>
+            </div>
+          </button>
+        </div>
+
+        <div class="h-scroll" id="hScroll">
+          <!-- 电报热议模块 -->
+          <div class="dis-hot-wrap">
+            <div class="dis-hot-header">
+              <div class="dis-hot-title">
+                <span class="dis-hot-flame">🔥</span>
+                <span>电报热议</span>
+              </div>
+              <button class="dis-hot-more" onclick="location.href='./hot-discuss.html'">查看更多 ›</button>
+            </div>
+            <div class="dis-hot-list" id="disHotList"></div>
+          </div>
+          <!-- 电报瀑布流 -->
+          <div class="h-waterfall" id="hWaterfall"></div>
+        </div>
+      </div>
+
+      <!-- ④ 底部导航 -->
+      <div class="fnav-root">
+        <div class="fnav-bar">
+          <button class="fnav-item">
+            <div class="fnav-icon">
+              <img src="./assets/f57001afcf2ce939c78520462f1f8990af44b6e8.svg" class="fnav-icon-bg" alt=""/>
+              <div class="fnav-icon-fg-wrap" style="inset:12.5% 15.21%">
+                <img src="./assets/5eb04d82e2cac8ecfd099f9a47d046c99aca0462.svg" class="fnav-icon-fg-img" alt=""/>
+              </div>
+            </div>
+            <span class="fnav-label">笔记</span>
+          </button>
+          <button class="fnav-item">
+            <div class="fnav-icon">
+              <img src="./assets/f57001afcf2ce939c78520462f1f8990af44b6e8.svg" class="fnav-icon-bg" alt=""/>
+              <div class="fnav-icon-fg-wrap" style="inset:10.29% 10.29% 15.49% 10.29%">
+                <img src="./assets/bf1615d0d6c7fb1bbc669474576cfeafba9da9d9.svg" class="fnav-icon-fg-img" alt=""/>
+              </div>
+            </div>
+            <span class="fnav-label">播客</span>
+          </button>
+          <button class="fnav-item">
+            <div class="fnav-icon">
+              <img src="./assets/c7d80267cb84ff445af99629dcbeebb673f9903a.svg" class="fnav-icon-bg" alt=""/>
+              <div class="fnav-icon-fg-wrap" style="inset:12.5%">
+                <img src="./assets/50aad6fd1abfe104a47a7b0dc14a133b28f85267.svg" class="fnav-icon-fg-img" alt=""/>
+              </div>
+            </div>
+            <span class="fnav-label">帮会</span>
+          </button>
+          <!-- 社区（选中） -->
+          <button class="fnav-item fnav-item--active">
+            <div class="fnav-icon">
+              <img src="./assets/d24c531ef6062ba554d35b211c406e9130a24384.svg" class="fnav-icon-bg" alt=""/>
+              <div class="fnav-icon-fg-wrap" style="inset:8.33%">
+                <img src="./assets/05063cc38925c7145b0bdd2a81f447f2fd764c92.svg" class="fnav-icon-fg-img" alt=""/>
+              </div>
+            </div>
+            <span class="fnav-label fnav-label--active">社区</span>
+          </button>
+          <button class="fnav-item">
+            <div class="fnav-icon">
+              <img src="./assets/d24c531ef6062ba554d35b211c406e9130a24384.svg" class="fnav-icon-bg" alt=""/>
+              <div class="fnav-icon-fg-wrap" style="inset:7.92% 7.29% 8.86% 9.38%">
+                <img src="./assets/885896b1eb406cf1a40ffe85f0de78171a387c55.svg" class="fnav-icon-fg-img" alt=""/>
+              </div>
+            </div>
+            <span class="fnav-label">我的</span>
+          </button>
+        </div>
+        <div class="fnav-safe">
+          <div class="fnav-indicator"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 方案切换 Tweaks 面板 -->
+  <div class="tweaks-panel" id="tweaksPanel">
+    <button class="tweaks-toggle" id="tweaksToggle">切换方案</button>
+    <div class="tweaks-options" id="tweaksOptions">
+      <button class="tweaks-opt is-active" data-scheme="1">方案一</button>
+      <button class="tweaks-opt" data-scheme="2">方案二</button>
+    </div>
+  </div>
+
+  <script src="./scripts/data.js"></script>
+  <script src="./scripts/home.js"></script>
+  <script src="./scripts/community.js"></script>
+</body>
+</html>
